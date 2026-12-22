@@ -1,59 +1,74 @@
-# Smart-bus-system
-Automatic open and close door ,count the number of passengers by sensor
-#include <Wire.h>
-#include <LiquidCrystal_I2C.h>
+🚌 Bus Passenger Monitoring System
 
-LiquidCrystal_I2C lcd(0x27, 16, 2);
+📌 Project Description
 
-#define IR_SENSOR 2
+The Bus Passenger Monitoring System is an Arduino-based project designed to count passengers entering a bus using an IR sensor. It displays the passenger count on a 16x2 I2C LCD display and alerts when the passenger count exceeds the maximum permitted limit.
 
-int count = 0;
-int lastState = HIGH;
+🎯 Objectives
 
-const int MAX_LIMIT = 40;
+- Automatically count passengers entering the bus.
+- Display the real-time passenger count.
+- Monitor bus occupancy.
+- Identify overcrowding conditions.
 
-void setup()
-{
-  pinMode(IR_SENSOR, INPUT);
+🛠️ Components Required
 
-  lcd.init();
-  lcd.backlight();
+- Arduino Uno
+- IR Sensor
+- 16x2 I2C LCD Display
+- Jumper Wires
+- Breadboard
+- USB Cable
 
-  lcd.setCursor(0, 0);
-  lcd.print("Bus Monitoring");
-  delay(2000);
-  lcd.clear();
-}
+💻 Software Requirements
 
-void loop()
-{
-  int currentState = digitalRead(IR_SENSOR);
+- Arduino IDE
+- LiquidCrystal_I2C Library
+- Wire Library
 
-  // Detect a person entering
-  if (currentState == LOW && lastState == HIGH)
-  {
-    count++;
-    delay(300);
-  }
+⚙️ Working Principle
 
-  lastState = currentState;
+1. The IR sensor detects a passenger entering the bus.
+2. The Arduino reads the sensor signal.
+3. The passenger count increases whenever a new entry is detected.
+4. The LCD displays the total passenger count.
+5. If the passenger count exceeds 40, the LCD displays "Overcrowded!".
+6. Otherwise, it displays "Bus Normal".
 
-  lcd.clear();
+🔌 Pin Connections
 
-  lcd.setCursor(0, 0);
-  lcd.print("Passengers: ");
-  lcd.print(count);
+Component| Arduino Pin
+IR Sensor OUT| Digital Pin 2
+LCD SDA| A4
+LCD SCL| A5
+LCD VCC| 5V
+LCD GND| GND
 
-  lcd.setCursor(0, 1);
+🚀 Features
 
-  if (count > MAX_LIMIT)
-  {
-    lcd.print("Overcrowded!");
-  }
-  else
-  {
-    lcd.print("Bus Normal");
-  }
+- Automatic passenger counting.
+- Real-time LCD display.
+- Overcrowding detection.
+- Simple and cost-effective design.
 
-  delay(500);
-}
+📋 Maximum Passenger Limit
+
+40 Passengers
+
+- Passenger count ≤ 40: Bus Normal
+- Passenger count > 40: Overcrowded!
+
+📂 Code
+
+The Arduino source code is available in this repository.
+
+🔮 Future Improvements
+
+- Add a buzzer alert for overcrowding.
+- Implement entry and exit counting.
+- Add IoT-based monitoring.
+- Display bus occupancy remotely.
+
+👩‍💻 Conclusion
+
+This project provides a simple and efficient solution for monitoring bus passenger occupancy. It helps identify overcrowding and supports safer public transportation.
